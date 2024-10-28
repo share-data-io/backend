@@ -32,9 +32,17 @@ app.use("/api", indexRouter);
 // error handler
 app.use(function (err, req, res) {
   // set locals, only providing error in development
-  console.log({err, req,res})
-  res?.locals?.message = err?.message;
-  res?.locals?.error = req.app.get("env") === "development" ? err : {};
+  console.log({ err, req, res })
+  res = {
+    ...res,
+    local: {
+      ...res?.local,
+      message: err.message,
+      error: req.app.get("env") === "development" ? err : {},
+    }
+  }
+  // res?.locals?.message = err?.message;
+  // res?.locals?.error = req.app.get("env") === "development" ? err : {};
 
   // render the error page
   res.status(err.status || 500);
